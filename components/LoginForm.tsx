@@ -65,7 +65,11 @@ export function LoginForm() {
         toast.success("登入成功！");
         router.push("/");
       } else {
-        setError(data.detail);
+        if (data.detail ===  " Email 或密碼錯誤") {
+          setError(data.detail);
+        } else {
+          setError("發生預期外錯誤，請稍後再試");
+        }
       }
     } catch (err: unknown) {
       console.error(err);
