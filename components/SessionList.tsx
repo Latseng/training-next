@@ -19,6 +19,8 @@ import { toast } from "sonner";
 import TrainingSessionDialog from "./TrainingSessionDialog";
 import ActivityCards from "./ActivityCards";
 
+import { Card } from "@/components/ui/card";
+
 interface SessionListProps {
   sessionData: TrainingSession[];
   API_ENDPOINT: string;
@@ -65,53 +67,57 @@ const SessionList = ({
 
   return (
     <>
-      <Accordion type="multiple" className="px-4 md:px-8">
-        {sessionData ? (
-          sessionData.length > 0 ? (
-            sessionData.map((item, index) => (
-              <AccordionItem key={item.id} value={`訓練 ${index + 1}`}>
-                <div className="px-4 py-2 flex items-center justify-between">
-                  <AccordionTrigger>
-                    {item.title !== "" ? item.title : `訓練 ${index + 1}`}
-                  </AccordionTrigger>
-                  <ButtonGroup>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleEditSession(item.id)}
-                    >
-                      <SquarePen />
-                    </Button>
-                    <Button
-                      className="hover:bg-red-500 hover:text-white"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleDeleteDialog(item.id)}
-                    >
-                      <Trash2 />
-                    </Button>
-                  </ButtonGroup>
-                </div>
-                <AccordionContent className="px-8 space-y-4">
-                  <ActivityCards
-                    note={item.note}
-                    id={item.id}
-                    mutate={mutate}
-                    activityData={filterActivityData(item.id)}
-                  />
-                </AccordionContent>
-              </AccordionItem>
-            ))
+      <Card className="mx-4 md:mx-8">
+        <Accordion type="multiple" className="px-4 md:px-8">
+          {sessionData ? (
+            sessionData.length > 0 ? (
+              sessionData.map((item, index) => (
+                <AccordionItem key={item.id} value={`訓練 ${index + 1}`}>
+                  <div className="px-4 py-2 flex items-center justify-between">
+                    <AccordionTrigger>
+                      {item.title !== "" ? item.title : `訓練 ${index + 1}`}
+                    </AccordionTrigger>
+                    <ButtonGroup>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleEditSession(item.id)}
+                      >
+                        <SquarePen />
+                      </Button>
+                      <Button
+                        className="hover:bg-red-500 hover:text-white"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleDeleteDialog(item.id)}
+                      >
+                        <Trash2 />
+                      </Button>
+                    </ButtonGroup>
+                  </div>
+                  <AccordionContent className="px-8 space-y-4">
+                    <ActivityCards
+                      note={item.note}
+                      id={item.id}
+                      mutate={mutate}
+                      activityData={filterActivityData(item.id)}
+                    />
+                  </AccordionContent>
+                </AccordionItem>
+              ))
+            ) : (
+              <p className="my-8 text-center font-semibold text-xl">
+                還未建立訓練計劃...
+              </p>
+            )
           ) : (
-            <p className="my-8 text-center font-semibold text-xl">還未建立訓練計劃...</p>
-          )
-        ) : (
-          <div className="space-y-2">
-            <Skeleton className="h-8 w-100" />
-            <Skeleton className="h-8 w-80" />
-          </div>
-        )}
-      </Accordion>
+            <div className="space-y-2">
+              <Skeleton className="h-8 w-100" />
+              <Skeleton className="h-8 w-80" />
+            </div>
+          )}
+        </Accordion>
+      </Card>
       <TrainingSessionDialog
         isOpen={isTrainingSessionDialog}
         setIsOpen={setIsTrainingSessionDialog}
