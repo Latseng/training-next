@@ -162,7 +162,6 @@ export function ChartAreaInteractive({ chartData, setRange, range }: Props) {
       }
 
       const data = await res.json();
-      console.log(data);
 
       updateLoadingMessage(loadingMessageId, data.reply);
     } catch (error) {

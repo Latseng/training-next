@@ -74,6 +74,7 @@ const TrainingSessions = () => {
           </Button>
         </div>
       </div>
+      
       <SessionList
         sessionData={data}
         API_ENDPOINT={API_ENDPOINT}
